@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PraisePay Practice Banking</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="demo-banner">
+        ⚠ PRACTICE ACCOUNT — NOT A REAL BANK ACCOUNT
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="user-area">
+
+            <div class="avatar">
+                P
+            </div>
+
+            <div>
+                <div class="greeting">
+                    Good afternoon
+                </div>
+
+                <div class="name">
+                    PraiseTJ
+                </div>
+            </div>
+
+        </div>
+
+        <div class="header-icons">
+
+            <span onclick="toggleBalance()">
+                👁
+            </span>
+
+            <span onclick="showToast('No new notifications')">
+                🔔
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- BALANCE -->
+    <section class="balance-card">
+
+        <div class="balance-title">
+            Available Balance
+        </div>
+
+        <div
+            class="balance"
+            id="balance"
+        >
+            ₦5,000,000.00
+        </div>
+
+        <div class="account-row">
+
+            <span>
+                8123 456 789
+            </span>
+
+            <button
+                class="copy-btn"
+                onclick="copyAccount()"
+            >
+                Copy
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+    <section class="section">
+
+        <h3>
+            Quick Actions
+        </h3>
+
+        <div class="quick-grid">
+
+            <div
+                class="quick"
+                onclick="openTransfer()"
+            >
+                <div class="quick-icon">
+                    ↗
+                </div>
+
+                <p>Transfer</p>
+            </div>
+
+
+            <div
+                class="quick"
+                onclick="openReceive()"
+            >
+                <div class="quick-icon">
+                    ↓
+                </div>
+
+                <p>Receive</p>
+            </div>
+
+
+            <div
+                class="quick"
+                onclick="openAddMoney()"
+            >
+                <div class="quick-icon">
+                    +
+                </div>
+
+                <p>Add Money</p>
+            </div>
+
+
+            <div
+                class="quick"
+                onclick="openWithdraw()"
+            >
+                <div class="quick-icon">
+                    ₦
+                </div>
+
+                <p>Withdraw</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="section">
+
+        <h3>
+            Services
+        </h3>
+
+        <div class="service-grid">
+
+            <div
+                class="service"
+                onclick="openAirtime()"
+            >
+                <div class="service-icon">
+                    📱
+                </div>
+
+                <p>
+                    Airtime
+                </p>
+            </div>
+
+
+            <div
+                class="service"
+                onclick="openData()"
+            >
+                <div class="service-icon">
+                    🌐
+                </div>
+
+                <p>
+                    Data
+                </p>
+            </div>
+
+
+            <div
+                class="service"
+                onclick="openElectricity()"
+            >
+                <div class="service-icon">
+                    💡
+                </div>
+
+                <p>
+                    Electricity
+                </p>
+            </div>
+
+
+            <div
+                class="service"
+                onclick="openTV()"
+            >
+                <div class="service-icon">
+                    📺
+                </div>
+
+                <p>
+                    TV
+                </p>
+            </div>
+
+
+            <div
+                class="service"
+                onclick="openSavings()"
+            >
+                <div class="service-icon">
+                    💰
+                </div>
+
+                <p>
+                    Savings
+                </p>
+            </div>
+
+
+            <div
+                class="service"
+                onclick="openCard()"
+            >
+                <div class="service-icon">
+                    💳
+                </div>
+
+                <p>
+                    Card
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSACTIONS -->
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h3>
+                Recent Transactions
+            </h3>
+
+            <span
+                onclick="openTransactions()"
+                class="see-all"
+            >
+                See all
+            </span>
+
+        </div>
+
+        <div id="transactions"></div>
+
+    </section>
+
+</div>
+
+
+<!-- MODAL -->
+<div
+    class="modal"
+    id="modal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Transfer
+            </h2>
+
+            <span
+                class="close"
+                onclick="closeModal()"
+            >
+                ×
+            </span>
+
+        </div>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <div
+        class="nav-item active"
+        onclick="goHome()"
+    >
+        <div>⌂</div>
+        <span>Home</span>
+    </div>
+
+
+    <div
+        class="nav-item"
+        onclick="openTransactions()"
+    >
+        <div>↔</div>
+        <span>Transactions</span>
+    </div>
+
+
+    <div
+        class="nav-item"
+        onclick="openCard()"
+    >
+        <div>▣</div>
+        <span>Card</span>
+    </div>
+
+
+    <div
+        class="nav-item"
+        onclick="openProfile()"
+    >
+        <div>●</div>
+        <span>Me</span>
+    </div>
+
+</nav>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
